@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useLayoutEffect } from "react";
 import { EditFormButtons } from "@/app/ui/edit-form-buttons";
 import { useEditing } from "@/app/ui/use-editing";
 import type { Card } from "@/data/cards";
@@ -47,7 +47,8 @@ function EditCardForm({ card, onClose }: EditCardFormProps) {
     },
   );
 
-  useEffect(() => {
+  // Closes before the browser paints, so the cleared form is never seen.
+  useLayoutEffect(() => {
     if (state.saved) onClose();
   }, [state, onClose]);
 

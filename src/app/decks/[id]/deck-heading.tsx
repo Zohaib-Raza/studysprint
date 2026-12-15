@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useLayoutEffect } from "react";
 import { renameDeck } from "@/app/actions";
 import { EditFormButtons } from "@/app/ui/edit-form-buttons";
 import { TextField } from "@/app/ui/text-field";
@@ -37,7 +37,8 @@ function RenameDeckForm({ deck, onClose }: RenameDeckFormProps) {
     { name: deck.name, error: null, saved: false },
   );
 
-  useEffect(() => {
+  // Closes before the browser paints, so the cleared form is never seen.
+  useLayoutEffect(() => {
     if (state.saved) onClose();
   }, [state, onClose]);
 
