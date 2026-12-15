@@ -32,6 +32,13 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
         ))}
       </ul>
 
+      <Link
+        href={`/decks/${deck.id}/study`}
+        className="mt-4 inline-block rounded-md bg-indigo-700 px-4 py-2 font-medium text-white hover:bg-indigo-800"
+      >
+        Study this deck
+      </Link>
+
       <h3 className="mt-8 mb-3 text-lg font-semibold">Add a card</h3>
       <CreateCardForm deckId={deck.id} />
 
