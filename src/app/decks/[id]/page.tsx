@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { primaryButton } from "@/app/ui/button-styles";
+import { primaryButton, textLink } from "@/app/ui/button-styles";
 import { listCards } from "@/data/cards";
 import { getDeck } from "@/data/decks";
-import { countByBox } from "@/domain/box";
 import { isUuid } from "@/domain/uuid";
+import { BoxTray } from "./box-tray";
 import { CardItem } from "./card-item";
 import { CreateCardForm } from "./create-card-form";
 import { DeckHeading } from "./deck-heading";
@@ -18,36 +18,26 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
 
   return (
     <>
-      <Link href="/" className="text-sm text-indigo-700 underline">
+      <Link href="/" className={textLink}>
         All decks
       </Link>
       <DeckHeading deck={deck} />
 
-      <ul aria-label="Cards in each box" className="mt-4 grid grid-cols-5 gap-2">
-        {countByBox(cards).map(({ box, count }) => (
-          <li
-            key={box}
-            className="rounded-md border border-slate-200 bg-white py-2 text-center"
-          >
-            <p className="text-sm text-slate-600">Box {box}</p>
-            <p className="text-lg font-semibold">{count}</p>
-          </li>
-        ))}
-      </ul>
+      <BoxTray cards={cards} />
 
       <Link
         href={`/decks/${deck.id}/study`}
-        className={`mt-4 inline-block ${primaryButton}`}
+        className={`mt-4 flex items-center justify-center sm:inline-flex ${primaryButton}`}
       >
         Study this deck
       </Link>
 
-      <h3 className="mt-8 mb-3 text-lg font-semibold">Add a card</h3>
+      <h3 className="mt-8 mb-3 text-xl font-bold">Add a card</h3>
       <CreateCardForm deckId={deck.id} />
 
-      <h3 className="mt-8 text-lg font-semibold">Cards</h3>
+      <h3 className="mt-8 text-xl font-bold">Cards</h3>
       {cards.length === 0 ? (
-        <p className="mt-3 text-slate-600">
+        <p className="mt-3 text-muted">
           No cards yet. Add your first one above.
         </p>
       ) : (
@@ -55,7 +45,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           {cards.map((card) => (
             <li
               key={card.id}
-              className="rounded-md border border-slate-200 bg-white px-4 py-3"
+              className="rounded-lg border border-line bg-card px-4 py-3"
             >
               <CardItem card={card} />
             </li>

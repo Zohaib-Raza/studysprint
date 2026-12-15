@@ -19,7 +19,7 @@ export function TextField(props: TextFieldProps) {
 
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium">
+      <label htmlFor={id} className="block font-medium">
         {label}
       </label>
       <div className="mt-1 flex gap-2">
@@ -36,14 +36,14 @@ export function TextField(props: TextFieldProps) {
           readOnly={pending}
           aria-invalid={error !== null}
           aria-describedby={`${id}-error`}
-          className="min-w-0 flex-1 rounded-md border border-slate-400 bg-white px-3 py-2 aria-invalid:border-red-700"
+          className="min-w-0 flex-1 rounded-lg border border-field bg-card px-3 py-2 aria-invalid:border-danger"
         />
         {children}
       </div>
       <p
         id={`${id}-error`}
         aria-live="polite"
-        className="mt-1 text-sm text-red-700"
+        className="mt-1 text-sm text-danger"
       >
         {error}
       </p>

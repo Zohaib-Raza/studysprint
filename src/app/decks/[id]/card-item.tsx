@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useLayoutEffect } from "react";
+import { textLink } from "@/app/ui/button-styles";
 import { EditFormButtons } from "@/app/ui/edit-form-buttons";
 import { useEditing } from "@/app/ui/use-editing";
 import type { Card } from "@/data/cards";
@@ -15,17 +16,17 @@ export function CardItem({ card }: { card: Card }) {
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="min-w-0 wrap-anywhere">
-        <p className="font-medium">{card.front}</p>
-        <p className="mt-1 text-slate-600">{card.back}</p>
+        <p className="text-lg font-medium">{card.front}</p>
+        <p className="mt-1 text-muted">{card.back}</p>
       </div>
-      <div className="flex shrink-0 gap-4 text-sm">
-        <span className="text-slate-600">Box {card.box}</span>
+      <div className="-my-2 flex shrink-0 items-center gap-3 sm:gap-4">
+        <span className="text-sm text-muted">Box {card.box}</span>
         <button
           type="button"
           autoFocus={returnFocus}
           onClick={open}
           aria-label={`Edit card: ${card.front}`}
-          className="text-indigo-700 underline"
+          className={`px-1 ${textLink}`}
         >
           Edit
         </button>
