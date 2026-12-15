@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { textLink } from "@/app/ui/button-styles";
 import { listCards } from "@/data/cards";
 import { getDeck } from "@/data/decks";
 import { orderForStudy } from "@/domain/study-order";
@@ -19,17 +20,17 @@ export default async function StudyPage({
     <>
       <Link
         href={`/decks/${deck.id}`}
-        className="text-sm text-indigo-700 underline"
+        className={textLink}
       >
         Back to deck
       </Link>
-      <h2 className="mt-2 mb-4 text-2xl font-semibold wrap-anywhere">
-        {deck.name}
-      </h2>
       {cards.length === 0 ? (
-        <p className="text-slate-600">Add a card first.</p>
+        <>
+          <h2 className="text-xl font-bold wrap-anywhere">{deck.name}</h2>
+          <p className="mt-3 text-muted">Add a card first.</p>
+        </>
       ) : (
-        <StudySession cards={orderForStudy(cards)} />
+        <StudySession deckName={deck.name} cards={orderForStudy(cards)} />
       )}
     </>
   );

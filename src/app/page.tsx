@@ -10,9 +10,9 @@ export default async function DecksPage() {
   return (
     <>
       <CreateDeckForm />
-      <h2 className="mt-8 text-lg font-semibold">Decks</h2>
+      <h2 className="mt-8 text-2xl font-bold">Decks</h2>
       {decks.length === 0 ? (
-        <p className="mt-3 text-slate-600">
+        <p className="mt-3 text-muted">
           No decks yet. Type a name above and create your first one.
         </p>
       ) : (
@@ -21,7 +21,7 @@ export default async function DecksPage() {
             <li key={deck.id}>
               <Link
                 href={`/decks/${deck.id}`}
-                className="block rounded-md border border-slate-200 bg-white px-4 py-3 wrap-anywhere hover:border-indigo-700"
+                className="block rounded-lg border border-line bg-card px-4 py-4 text-lg wrap-anywhere hover:border-accent"
               >
                 {deck.name}
               </Link>

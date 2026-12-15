@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+
+  --color-paper: #faf6ee;
+  --color-card: #ffffff;
+  --color-ink: #26312d;
+  --color-muted: #5f6b65;
+  --color-line: #ddd6c8;
+  --color-field: #81857b;
+  --color-accent: #12664f;
+  --color-accent-dark: #0c4f3d;
+  --color-danger: #a32a1e;
+}
+
+/* In the base layer, so outline-none can still turn it off. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}

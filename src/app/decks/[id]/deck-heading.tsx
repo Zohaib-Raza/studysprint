@@ -2,6 +2,7 @@
 
 import { useActionState, useLayoutEffect } from "react";
 import { renameDeck } from "@/app/actions";
+import { textLink } from "@/app/ui/button-styles";
 import { EditFormButtons } from "@/app/ui/edit-form-buttons";
 import { TextField } from "@/app/ui/text-field";
 import { useEditing } from "@/app/ui/use-editing";
@@ -13,15 +14,15 @@ export function DeckHeading({ deck }: { deck: Deck }) {
   if (editing) return <RenameDeckForm deck={deck} onClose={close} />;
 
   return (
-    <div className="mt-2 flex items-baseline justify-between gap-4">
-      <h2 className="min-w-0 text-2xl font-semibold wrap-anywhere">
+    <div className="flex items-baseline justify-between gap-4">
+      <h2 className="min-w-0 text-3xl font-bold wrap-anywhere">
         {deck.name}
       </h2>
       <button
         type="button"
         autoFocus={returnFocus}
         onClick={open}
-        className="shrink-0 text-sm text-indigo-700 underline"
+        className={`shrink-0 px-1 ${textLink}`}
       >
         Rename
       </button>

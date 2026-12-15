@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { primaryButton, secondaryButton } from "@/app/ui/button-styles";
+import { primaryButton } from "@/app/ui/button-styles";
 import type { Card } from "@/data/cards";
 import { recordAnswer } from "./actions";
+import { AnswerButtons } from "./answer-buttons";
+import { FlashCard } from "./flash-card";
 
-export function StudySession({ cards }: { cards: Card[] }) {
+type StudySessionProps = { deckName: string; cards: Card[] };
+
+export function StudySession({ deckName, cards }: StudySessionProps) {
   // Saving refreshes `cards`, so keep the order this session started with.
   const [queue, setQueue] = useState(cards);
   const [right, setRight] = useState(0);
@@ -45,69 +49,47 @@ export function StudySession({ cards }: { cards: Card[] }) {
 
   return (
     <div ref={panelRef} tabIndex={-1} className="outline-none">
-      {card ? (
-        <>
-          <p className="text-sm text-slate-600">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="min-w-0 text-xl font-bold wrap-anywhere">{deckName}</h2>
+        {card && (
+          <p className="shrink-0 text-muted">
             Card {position + 1} of {queue.length}
           </p>
-          <div className="mt-2 rounded-md border border-slate-200 bg-white px-6 py-10 text-center wrap-anywhere">
-            <p className="text-xl font-medium">{card.front}</p>
-            {flipped && (
-              <p className="mt-6 border-t border-slate-200 pt-6 text-xl">
-                {card.back}
-              </p>
-            )}
-          </div>
-          <div className="mt-4 flex justify-center gap-3">
-            {flipped ? (
-              <>
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() => answer(false)}
-                  className={secondaryButton}
-                >
-                  Missed it
-                </button>
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() => answer(true)}
-                  className={primaryButton}
-                >
-                  Got it
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setFlipped(true)}
-                className={primaryButton}
-              >
-                Show answer
-              </button>
-            )}
-          </div>
-          <p
-            aria-live="polite"
-            className="mt-3 text-center text-sm text-red-700"
-          >
+        )}
+      </div>
+      {card ? (
+        <>
+          {/* The key gives each card a fresh start, so it never turns back over. */}
+          <FlashCard
+            key={card.id}
+            front={card.front}
+            back={card.back}
+            flipped={flipped}
+            onFlip={() => setFlipped(true)}
+          />
+          <AnswerButtons
+            flipped={flipped}
+            saving={saving}
+            onFlip={() => setFlipped(true)}
+            onAnswer={answer}
+          />
+          <p aria-live="polite" className="mt-3 text-center text-danger">
             {failed && "Couldn't save your answer. Please try again."}
           </p>
         </>
       ) : (
-        <>
-          <p className="text-xl font-medium">
+        <div className="mt-12 text-center">
+          <p className="text-3xl font-bold">
             {right} right, {missed} missed
           </p>
           <button
             type="button"
             onClick={studyAgain}
-            className={`mt-4 ${primaryButton}`}
+            className={`mt-6 ${primaryButton}`}
           >
             Study again
           </button>
-        </>
+        </div>
       )}
     </div>
   );

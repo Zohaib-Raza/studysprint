@@ -31,7 +31,7 @@ export function CardFields(props: CardFieldsProps) {
         error={state.errors.back}
         pending={pending}
       />
-      <p aria-live="polite" className="text-sm text-red-700">
+      <p aria-live="polite" className="text-sm text-danger">
         {state.saveError}
       </p>
     </>

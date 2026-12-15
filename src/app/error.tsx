@@ -1,5 +1,7 @@
 "use client";
 
+import { secondaryButton } from "./ui/button-styles";
+
 export default function ErrorPage({ retry }: { retry: () => void }) {
   return (
     <div role="alert">
@@ -7,7 +9,7 @@ export default function ErrorPage({ retry }: { retry: () => void }) {
       <button
         type="button"
         onClick={() => retry()}
-        className="mt-3 rounded-md border border-slate-400 bg-white px-4 py-2 font-medium hover:bg-slate-100"
+        className={`mt-4 ${secondaryButton}`}
       >
         Try again
       </button>
