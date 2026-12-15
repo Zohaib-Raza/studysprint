@@ -1,18 +1,18 @@
 # Issue tracker: Local Markdown
 
-Issues and specs for this repo live as markdown files in `.scratch/`.
+Specs for this repo live as markdown files in `.scratch/`. Implementation tickets live in `docs/tickets/`.
 
 ## Conventions
 
-- One feature per directory: `.scratch/<feature-slug>/`
+- One spec directory per feature: `.scratch/<feature-slug>/`
 - The spec is `.scratch/<feature-slug>/spec.md`
-- Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
+- Implementation tickets are one file per ticket at `docs/tickets/<NN>-<slug>.md`, never a single combined tickets file. Numbering continues across features, so a new ticket takes the next free number. Never put them under `.scratch/`, even if a skill's default says to
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
 ## When a skill says "publish to the issue tracker"
 
-Create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).
+For a spec, create `.scratch/<feature-slug>/spec.md`. For a ticket, create a file in `docs/tickets/`. Create the directory if needed.
 
 ## When a skill says "fetch the relevant ticket"
 

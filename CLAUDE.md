@@ -23,7 +23,7 @@ npm run dev | npm test | npm run lint | npm run build
 
 ### Issue tracker
 
-Issues and specs are local markdown files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+Tickets are local markdown files in `docs/tickets/`; specs are in `.scratch/<feature>/spec.md`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
