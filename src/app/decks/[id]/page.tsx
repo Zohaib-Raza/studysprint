@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { primaryButton } from "@/app/ui/button-styles";
 import { listCards } from "@/data/cards";
 import { getDeck } from "@/data/decks";
 import { countByBox } from "@/domain/box";
 import { isUuid } from "@/domain/uuid";
+import { CardItem } from "./card-item";
 import { CreateCardForm } from "./create-card-form";
+import { DeckHeading } from "./deck-heading";
 
 export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
   const { id } = await params;
@@ -18,7 +21,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
       <Link href="/" className="text-sm text-indigo-700 underline">
         All decks
       </Link>
-      <h2 className="mt-2 text-2xl font-semibold wrap-anywhere">{deck.name}</h2>
+      <DeckHeading deck={deck} />
 
       <ul aria-label="Cards in each box" className="mt-4 grid grid-cols-5 gap-2">
         {countByBox(cards).map(({ box, count }) => (
@@ -34,7 +37,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
 
       <Link
         href={`/decks/${deck.id}/study`}
-        className="mt-4 inline-block rounded-md bg-indigo-700 px-4 py-2 font-medium text-white hover:bg-indigo-800"
+        className={`mt-4 inline-block ${primaryButton}`}
       >
         Study this deck
       </Link>
@@ -52,15 +55,9 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           {cards.map((card) => (
             <li
               key={card.id}
-              className="flex items-start justify-between gap-4 rounded-md border border-slate-200 bg-white px-4 py-3"
+              className="rounded-md border border-slate-200 bg-white px-4 py-3"
             >
-              <div className="min-w-0 wrap-anywhere">
-                <p className="font-medium">{card.front}</p>
-                <p className="mt-1 text-slate-600">{card.back}</p>
-              </div>
-              <span className="shrink-0 text-sm text-slate-600">
-                Box {card.box}
-              </span>
+              <CardItem card={card} />
             </li>
           ))}
         </ul>

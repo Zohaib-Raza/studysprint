@@ -1,11 +1,11 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { insertCard } from "@/data/cards";
+import { insertCard, updateCardText } from "@/data/cards";
 import { validateCard, type CardErrors, type CardText } from "@/domain/card";
 import { isUuid } from "@/domain/uuid";
 
-export type CreateCardState = {
+export type CardFormState = {
   typed: CardText;
   errors: CardErrors;
   saveError: string | null;
@@ -14,16 +14,27 @@ export type CreateCardState = {
 
 const noErrors: CardErrors = { front: null, back: null };
 
-function readText(formData: FormData, name: string): string {
-  const input = formData.get(name);
-  return typeof input === "string" ? input : "";
-}
-
 export async function createCard(
   deckId: string,
-  _previous: CreateCardState,
+  _previous: CardFormState,
   formData: FormData,
-): Promise<CreateCardState> {
+): Promise<CardFormState> {
+  return saveCard(deckId, formData, insertCard);
+}
+
+export async function editCard(
+  cardId: string,
+  _previous: CardFormState,
+  formData: FormData,
+): Promise<CardFormState> {
+  return saveCard(cardId, formData, updateCardText);
+}
+
+async function saveCard(
+  id: string,
+  formData: FormData,
+  save: (id: string, card: CardText) => Promise<void>,
+): Promise<CardFormState> {
   const typed = {
     front: readText(formData, "front"),
     back: readText(formData, "back"),
@@ -36,8 +47,8 @@ export async function createCard(
 
   try {
     // The id comes from the browser, so it can't be trusted.
-    if (!isUuid(deckId)) throw new Error("Malformed deck id");
-    await insertCard(deckId, result.value);
+    if (!isUuid(id)) throw new Error("Malformed id");
+    await save(id, result.value);
   } catch (error) {
     console.error(error);
     const saveError = "Couldn't save the card. Please try again.";
@@ -51,4 +62,9 @@ export async function createCard(
     saveError: null,
     saved: true,
   };
+}
+
+function readText(formData: FormData, name: string): string {
+  const input = formData.get(name);
+  return typeof input === "string" ? input : "";
 }

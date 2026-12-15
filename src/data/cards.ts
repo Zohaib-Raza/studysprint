@@ -48,3 +48,14 @@ export async function updateCardBox(id: string, box: number): Promise<void> {
     .eq("id", id);
   if (error) throw new Error(`Could not move card: ${error.message}`);
 }
+
+/** Leaves the box alone, so editing a card keeps its progress. */
+export async function updateCardText(id: string, card: CardText): Promise<void> {
+  const { data, error } = await getSupabase()
+    .from("cards")
+    .update({ front: card.front, back: card.back })
+    .eq("id", id)
+    .select("id");
+  if (error) throw new Error(`Could not edit card: ${error.message}`);
+  if (data.length === 0) throw new Error("Could not edit card: not found");
+}
