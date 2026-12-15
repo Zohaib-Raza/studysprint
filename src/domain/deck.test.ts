@@ -53,4 +53,10 @@ describe("validateDeckName", () => {
     const name = "a".repeat(100);
     expect(validateDeckName(`  ${name}  `)).toEqual({ ok: true, value: name });
   });
+
+  it("counts an emoji as one character, like the database does", () => {
+    const name = "🧠".repeat(100);
+    expect(validateDeckName(name)).toEqual({ ok: true, value: name });
+    expect(validateDeckName(name + "🧠").ok).toBe(false);
+  });
 });

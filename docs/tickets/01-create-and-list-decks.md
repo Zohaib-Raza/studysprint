@@ -6,7 +6,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 **Needs a human:** create the Supabase project, connect a Vercel project to the GitHub repo, add the keys to `.env.local` and Vercel, and apply the SQL migration if the agent has no database access.
 
