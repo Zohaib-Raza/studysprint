@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { listDecks } from "@/data/decks";
 import { CreateDeckForm } from "./create-deck-form";
@@ -17,11 +18,13 @@ export default async function DecksPage() {
       ) : (
         <ul className="mt-3 space-y-2">
           {decks.map((deck) => (
-            <li
-              key={deck.id}
-              className="rounded-md border border-slate-200 bg-white px-4 py-3 wrap-anywhere"
-            >
-              {deck.name}
+            <li key={deck.id}>
+              <Link
+                href={`/decks/${deck.id}`}
+                className="block rounded-md border border-slate-200 bg-white px-4 py-3 wrap-anywhere hover:border-indigo-700"
+              >
+                {deck.name}
+              </Link>
             </li>
           ))}
         </ul>
