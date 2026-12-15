@@ -13,7 +13,7 @@
 - [x] `npm run dev`, `npm test`, `npm run lint` and `npm run build` all work
 - [x] Deck name validation was written test-first: missing, empty, whitespace-only, trimmed, exactly 100 characters, 101 characters
 - [x] A SQL migration in the repo creates `decks` with the name rules enforced and Row Level Security enabled with no public policies
-- [ ] Creating a deck with a valid name adds it to the list, and it is still there after a refresh
+- [x] Creating a deck with a valid name adds it to the list, and it is still there after a refresh
 - [x] An empty or too-long name shows a clear error from the server and keeps the typed text
 - [x] Duplicate deck names are allowed
 - [x] With no decks, the page says what to do first
@@ -24,3 +24,4 @@
 ## Comments
 
 - Creating and refreshing were checked only against a local stand-in (the real migration on an embedded Postgres), not a real Supabase project. Still open, and needing a human: set up Supabase and its keys, apply `supabase/migrations/0001_create_decks.sql`, deploy to Vercel, then check the two unticked items.
+- 2026-12-15: creating a deck and refreshing now verified against the real Supabase project. Only the Vercel deployment and its check remain.
