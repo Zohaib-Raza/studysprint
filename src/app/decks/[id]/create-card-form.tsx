@@ -29,6 +29,7 @@ export function CreateCardForm({ deckId }: { deckId: string }) {
         label="Front (question)"
         typed={state.typed.front}
         error={state.errors.front}
+        pending={pending}
         ref={frontRef}
       />
       <CardField
@@ -36,6 +37,7 @@ export function CreateCardForm({ deckId }: { deckId: string }) {
         label="Back (answer)"
         typed={state.typed.back}
         error={state.errors.back}
+        pending={pending}
       />
       <button
         type="submit"
@@ -56,10 +58,13 @@ type CardFieldProps = {
   label: string;
   typed: string;
   error: string | null;
+  pending: boolean;
   ref?: Ref<HTMLInputElement>;
 };
 
-function CardField({ name, label, typed, error, ref }: CardFieldProps) {
+function CardField(props: CardFieldProps) {
+  const { name, label, typed, error, pending, ref } = props;
+
   return (
     <div>
       <label htmlFor={name} className="block text-sm font-medium">
@@ -73,6 +78,8 @@ function CardField({ name, label, typed, error, ref }: CardFieldProps) {
         type="text"
         autoComplete="off"
         defaultValue={typed}
+        // The reset would wipe anything typed while saving.
+        readOnly={pending}
         aria-invalid={error !== null}
         aria-describedby={`${name}-error`}
         className="mt-1 w-full rounded-md border border-slate-400 bg-white px-3 py-2 aria-invalid:border-red-700"
