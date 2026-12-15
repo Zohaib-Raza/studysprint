@@ -31,3 +31,13 @@ export async function getDeck(id: string): Promise<Deck | null> {
   if (error) throw new Error(`Could not load deck: ${error.message}`);
   return data;
 }
+
+export async function updateDeckName(id: string, name: string): Promise<void> {
+  const { data, error } = await getSupabase()
+    .from("decks")
+    .update({ name })
+    .eq("id", id)
+    .select("id");
+  if (error) throw new Error(`Could not rename deck: ${error.message}`);
+  if (data.length === 0) throw new Error("Could not rename deck: not found");
+}
