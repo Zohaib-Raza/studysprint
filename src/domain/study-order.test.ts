@@ -14,6 +14,15 @@ describe("orderForStudy", () => {
     expect(orderForStudy(cards).map((card) => card.id)).toEqual(["b", "c", "a"]);
   });
 
+  it("gives the box 1 card next when cards are in boxes 3, 1 and 2", () => {
+    const cards = [
+      { id: "a", box: 3, createdAt: early },
+      { id: "b", box: 1, createdAt: early },
+      { id: "c", box: 2, createdAt: early },
+    ];
+    expect(orderForStudy(cards)[0].box).toBe(1);
+  });
+
   it("puts the oldest first within a box", () => {
     const cards = [
       { id: "a", box: 2, createdAt: late },

@@ -11,9 +11,9 @@ export type CardResult =
 const MAX_CARD_TEXT_LENGTH = 200;
 
 function findError(side: "front" | "back", text: string): string | null {
-  if (text === "") return `Enter the ${side} of the card.`;
+  const label = side === "front" ? "Front" : "Back";
+  if (text === "") return `${label} is required`;
   if (isLongerThan(text, MAX_CARD_TEXT_LENGTH)) {
-    const label = side === "front" ? "Front" : "Back";
     return `${label} must be ${MAX_CARD_TEXT_LENGTH} characters or fewer.`;
   }
   return null;

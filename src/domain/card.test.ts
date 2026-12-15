@@ -18,7 +18,7 @@ describe("validateCard", () => {
   ])("rejects a front that is %s", (_case, front) => {
     expect(validateCard(front, "Paris")).toEqual({
       ok: false,
-      errors: { front: "Enter the front of the card.", back: null },
+      errors: { front: "Front is required", back: null },
     });
   });
 
@@ -31,7 +31,7 @@ describe("validateCard", () => {
   ])("rejects a back that is %s", (_case, back) => {
     expect(validateCard("Capital of France?", back)).toEqual({
       ok: false,
-      errors: { front: null, back: "Enter the back of the card." },
+      errors: { front: null, back: "Back is required" },
     });
   });
 
@@ -61,7 +61,7 @@ describe("validateCard", () => {
     expect(validateCard("", "a".repeat(201))).toEqual({
       ok: false,
       errors: {
-        front: "Enter the front of the card.",
+        front: "Front is required",
         back: "Back must be 200 characters or fewer.",
       },
     });
